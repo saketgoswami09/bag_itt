@@ -7,6 +7,7 @@ import { gsap } from "gsap";
 import { useBagStore } from "../../store/bag-store";
 import styles from "./bag.module.css";
 import { coupons } from "../../data/coupons";
+import StoreFooter from "../../components/layout/StoreFooter";
 
 const money = (paise: number) => `₹${(paise / 100).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
@@ -63,6 +64,6 @@ export default function BagPage() {
         </div>
         <p className={styles.payable}><span>Amount payable</span><strong>{money(total)}</strong></p><Link href="/checkout" className={styles.checkout}>CONTINUE TO CHECKOUT <span>↗</span></Link></aside>
     </div>}
-    <footer className={styles.footer}>Made with ❤️ by Saket Giri Goswami</footer>
+    <StoreFooter />
   </main>;
 }

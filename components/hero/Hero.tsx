@@ -72,7 +72,7 @@ export default function Hero({ bagCount }: HeroProps) {
       <section ref={heroRef} className="hero" id="home" aria-label="Baggate denim collection">
         <p className="intro">Meet your new daily obsession. Premium denim, clean stitching, and relaxed fits that bring the energy without trying too hard. From everyday plans to last-minute scenes, our jeans keep your fit on point. Your mood. Your rules. Bag it.</p>
         <div className="product-wrap">
-          <Image className="jeans" src="/assets/jeans.png" alt="Blue embellished Brasil wide-leg jeans" fill priority sizes="(max-width: 600px) 82vw, 34vw" />
+          <Image className="jeans" src="/optimized/jeans.webp" alt="Blue embellished Brasil wide-leg jeans" fill priority sizes="(max-width: 600px) 82vw, 34vw" />
         </div>
         {stars.map((star) => <span aria-hidden="true" className={`star ${star}`} key={star}>★</span>)}
         <p className="side-note">DENIM, WITH<br />A LITTLE EXTRA.</p>

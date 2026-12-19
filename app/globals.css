@@ -7,6 +7,7 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
 a{color:inherit;text-decoration:none}
+.store-footer{position:relative;z-index:40;text-align:center;margin:52px auto 16px;padding:14px 12px;color:#776c68;font-size:12px;letter-spacing:.025em}
 .landing{min-height:100svh;overflow-x:clip;background:var(--paper);position:relative}
 .promo{height:25px;background:var(--red);color:white;text-align:center;font-size:12px;font-weight:800;letter-spacing:.09em;display:grid;place-items:center}
 .header{height:82px;display:flex;align-items:center;justify-content:center;position:sticky;top:0;z-index:20;background:rgba(255,253,250,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(36,35,34,.06)}

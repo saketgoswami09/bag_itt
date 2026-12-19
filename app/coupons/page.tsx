@@ -6,6 +6,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { coupons, type Coupon } from "../../data/coupons";
 import { useBagStore } from "../../store/bag-store";
 import styles from "./coupons.module.css";
+import StoreFooter from "../../components/layout/StoreFooter";
 
 const money = (paise: number) => `₹${Math.ceil(paise / 100).toLocaleString("en-IN")}`;
 
@@ -64,6 +65,6 @@ export default function CouponsPage() {
       <section className={styles.group}><h2>Available <span>{available.length}</span></h2>{available.length ? <div className={styles.grid}>{available.map((coupon) => offerCard(coupon, true))}</div> : <p className={styles.empty}>No coupons are available for this bag yet.</p>}</section>
       <section className={styles.group}><h2>Unavailable <span>{unavailable.length}</span></h2>{unavailable.length ? <div className={styles.grid}>{unavailable.map((coupon) => offerCard(coupon, false))}</div> : <p className={styles.empty}>You’ve unlocked every current offer.</p>}</section>
     </div>
-    <footer className={styles.footer}>Made with ❤️ by Saket Giri Goswami</footer>
+    <StoreFooter />
   </main>;
 }

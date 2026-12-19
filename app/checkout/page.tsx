@@ -8,6 +8,7 @@ import { useBagStore } from "../../store/bag-store";
 import { useOrderStore } from "../../store/order-store";
 import { formatMoney, getOrderTotals } from "../../lib/pricing";
 import PaymentLogo from "../../components/ui/PaymentLogo";
+import StoreFooter from "../../components/layout/StoreFooter";
 import styles from "./checkout.module.css";
 
 type Method = "UPI" | "Card" | "Net banking" | "Cash on delivery";
@@ -73,6 +74,6 @@ export default function CheckoutPage() {
       </div>
       <aside className={styles.summary}><h2>Order summary</h2>{items.map((item)=><div className={styles.lineItem} key={`${item.productId}-${item.size}-${item.color}`}><div className={styles.thumb}>{item.image&&<Image src={item.image} alt="" fill sizes="56px"/>}</div><div><b>{item.name}</b><small>{item.color} · {item.size} · Qty {item.quantity}</small></div><span>{formatMoney(item.pricePaise*item.quantity)}</span></div>)}<p><span>Total MRP</span><span>{formatMoney(totals.mrp)}</span></p><p><span>Product discount</span><span>− {formatMoney(totals.productDiscount)}</span></p><p><span>Coupon {coupon&&`(${coupon})`}</span><span>− {formatMoney(totals.couponDiscount)}</span></p><p><span>Delivery</span><span>{totals.delivery?formatMoney(totals.delivery):"FREE"}</span></p><p className={styles.total}><strong>Payable</strong><strong>{formatMoney(totals.total)}</strong></p><button className={styles.pay} disabled={!canPay} onClick={pay}>{processing?"PROCESSING…":`PAY ${formatMoney(totals.total)}`}</button><small className={styles.footnote}>Secure demo checkout · No real payment is processed</small></aside>
     </div>
-    <footer className={styles.footer}>Made with ❤️ by Saket Giri Goswami</footer>
+    <StoreFooter />
   </main>;
 }

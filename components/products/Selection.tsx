@@ -6,6 +6,7 @@ import { useState } from "react";
 import { formatPaise, mrpInPaise, priceInPaise, products } from "../../data/products";
 import { useBagStore } from "../../store/bag-store";
 import styles from "./Selection.module.css";
+import StoreFooter from "../layout/StoreFooter";
 
 export default function Selection({ productId }: { productId: string }) {
   const product = products.find((item) => item.id === productId);
@@ -31,5 +32,6 @@ export default function Selection({ productId }: { productId: string }) {
         {added && <Link className={styles.bagLink} href="/bag">View bag</Link>}
       </section>
     </div>
+    <StoreFooter />
   </main>;
 }
