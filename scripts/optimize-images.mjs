@@ -33,5 +33,6 @@ async function convertFolder(folder) {
   }
 }
 
+await mkdir(inputRoot, { recursive: true });
 await convertFolder(inputRoot);
 console.log(`Converted ${converted} images: ${(inputBytes / 1024 / 1024).toFixed(1)} MB → ${(outputBytes / 1024 / 1024).toFixed(1)} MB`);
