@@ -17,13 +17,16 @@ export default function CouponsPage() {
   const [code, setCode] = useState("");
   const [error, setError] = useState("");
   const [hydrated, setHydrated] = useState(false);
+  const [today, setToday] = useState("");
 
   useEffect(() => {
-    void useBagStore.persist.rehydrate().then(() => setHydrated(true));
+    void useBagStore.persist.rehydrate().then(() => {
+      setToday(new Date().toISOString().slice(0, 10));
+      setHydrated(true);
+    });
   }, []);
 
   const subtotal = items.reduce((sum, item) => sum + item.pricePaise * item.quantity, 0);
-  const today = new Date().toISOString().slice(0, 10);
   const available = coupons.filter((coupon) => items.length > 0 && coupon.expiry >= today && subtotal >= coupon.minimumPaise);
   const unavailable = coupons.filter((coupon) => coupon.expiry < today || subtotal < coupon.minimumPaise || items.length === 0);
 
