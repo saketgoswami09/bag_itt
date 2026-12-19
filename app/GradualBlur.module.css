@@ -1,0 +1,11 @@
+.container {
+  left: -14%;
+  right: -14%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+}

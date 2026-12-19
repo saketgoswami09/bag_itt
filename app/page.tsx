@@ -1,69 +1,74 @@
+"use client";
+
 import Image from "next/image";
+import { useEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import GradualBlur from "./GradualBlur";
+
+const stars = ["star-one", "star-two", "star-three", "star-four", "star-five"];
 
 export default function Home() {
+  const heroRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+    const hero = heroRef.current;
+    if (!hero) return;
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".intro",
+        { y: 34, autoAlpha: 0, filter: "blur(8px)" },
+        {
+          y: 0,
+          autoAlpha: 1,
+          filter: "blur(0px)",
+          duration: 1.1,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: ".intro",
+            start: "top 82%",
+            toggleActions: "play none none reverse",
+          },
+        },
+      );
+      gsap.utils.toArray<HTMLElement>(".star").forEach((star, index) => {
+        const direction = index % 2 === 0 ? -1 : 1;
+        gsap.to(star, {
+          y: direction * (100 + index * 24),
+          x: direction * (24 + index * 10),
+          rotation: direction * (55 + index * 18),
+          scale: index % 2 ? 1.35 : 0.65,
+          opacity: index % 2 ? 0.4 : 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: hero,
+            start: "top top",
+            end: "bottom top",
+            scrub: 1.2,
+          },
+        });
+      });
+    }, hero);
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="landing">
+      <div className="promo">BIG FITS. SMALLER PRICES.</div>
+      <header className="header">
+        <a className="wordmark" href="#home" aria-label="Baggate home">BAGGATE</a>
+        <button className="menu" aria-label="Open menu"><span /><span /><span /></button>
+      </header>
+      <section ref={heroRef} className="hero" id="home" aria-label="Baggate denim collection">
+        <p className="intro">Meet your new daily obsession. Premium denim, clean stitching, and relaxed fits that bring the energy without trying too hard. From everyday plans to last-minute scenes, our jeans keep your fit on point. Your mood. Your rules. Bag it.</p>
+        <div className="product-wrap">
+          <Image className="jeans" src="/assets/jeans.png" alt="Blue embellished Brasil wide-leg jeans" fill priority sizes="(max-width: 600px) 82vw, 34vw" />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+        {stars.map((star) => <span aria-hidden="true" className={`star ${star}`} key={star}>★</span>)}
+        <p className="side-note">DENIM, WITH<br />A LITTLE EXTRA.</p>
+      </section>
+      <GradualBlur position="bottom" strength={2.4} height="11rem" divCount={6} fixed />
+    </main>
   );
 }
