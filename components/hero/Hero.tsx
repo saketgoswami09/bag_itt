@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import ThemeToggle from "../ui/ThemeToggle";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
@@ -102,6 +103,7 @@ export default function Hero({ bagCount, onCategory }: HeroProps) {
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l1 12h-15l1-12Z" /><path d="M9 9V6a3 3 0 0 1 6 0v3" /></svg>
           <span className="bag-count" aria-live="polite">{bagCount}</span>
         </Link>
+        <ThemeToggle />
         <button className="menu" aria-label="Open menu" aria-haspopup="dialog" onClick={() => menu.current?.showModal()}><span /><span /><span /></button>
         <dialog className="shop-menu" ref={menu} aria-label="Shop navigation">
           <button onClick={() => menu.current?.close()}>Close &times;</button>

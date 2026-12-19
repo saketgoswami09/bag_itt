@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import ThemeToggle from "../../components/ui/ThemeToggle";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useBagStore } from "../../store/bag-store";
@@ -33,7 +34,7 @@ export default function BagPage() {
 
   return <main className={styles.page}>
     <div className={styles.promo}>BIG FITS. SMALLER PRICES.</div>
-    <header className={styles.header}><Link href="/" className={styles.logo}>BAGGATE</Link><Link href="/" className={styles.back}>← Continue shopping</Link><Link href="/bag" className={styles.bagActive}>BAG ({count})</Link></header>
+    <header className={styles.header}><Link href="/" className={styles.logo}>BAGGATE</Link><Link href="/" className={styles.back}>← Continue shopping</Link><Link href="/bag" className={styles.bagActive}>BAG ({count})</Link><ThemeToggle /></header>
     <h1>Your bag <span>({count} {count === 1 ? "item" : "items"})</span></h1>
     {!items.length ? <section className={styles.empty}><p>Your bag is waiting for something good.</p><Link href="/#collection">Explore the collection</Link></section> : <div className={styles.layout}>
       <section className={styles.items} aria-label="Bag items">

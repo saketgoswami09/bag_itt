@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import ThemeToggle from "../ui/ThemeToggle";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { formatPaise, mrpInPaise, priceInPaise, products } from "../../data/products";
@@ -19,12 +20,12 @@ export default function Selection({ productId }: { productId: string }) {
   const [size, setSize] = useState("");
   const [color, setColor] = useState("Black");
   const [added, setAdded] = useState(false);
-  if (!product) return <main className={styles.notFound}><Link href="/#collection">Return to shop</Link><h1>Product not found</h1></main>;
+  if (!product) return <main className={styles.notFound}><ThemeToggle /><Link href="/#collection">Return to shop</Link><h1>Product not found</h1></main>;
 
   const pricePaise = priceInPaise(product.price);
   const mrpPaise = mrpInPaise(product.price);
   return <main className={styles.page}>
-    <header className={styles.nav}><Link href="/" className={styles.logo}>BAGGATE</Link><Link href="/#collection">SHOP</Link><Link href="/bag">BAG</Link></header>
+    <header className={styles.nav}><Link href="/" className={styles.logo}>BAGGATE</Link><Link href="/#collection">SHOP</Link><Link href="/bag">BAG</Link><ThemeToggle /></header>
     <div className={styles.layout}>
       <div className={styles.gallery}>
         <div className={styles.mainImage}>{product.image ? <Image src={product.image} alt={product.name} fill priority sizes="(max-width: 960px) 45vw, 25vw" /> : <div className={styles.placeholder}>Product image coming soon</div>}</div>

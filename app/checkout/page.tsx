@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import ThemeToggle from "../../components/ui/ThemeToggle";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
@@ -58,7 +59,7 @@ export default function CheckoutPage() {
   };
 
   return <main className={styles.page}>
-    <header className={styles.header}><Link href="/" className={styles.logo}>BAGGATE</Link><Link href="/bag" className={styles.back}>← Back to bag</Link><span>DEMO CHECKOUT</span></header>
+    <header className={styles.header}><Link href="/" className={styles.logo}>BAGGATE</Link><Link href="/bag" className={styles.back}>← Back to bag</Link><span>DEMO CHECKOUT</span><ThemeToggle /></header>
     <div className={styles.layout}>
       <div className={styles.formColumn}>
         <section className={styles.panel}><div className={styles.panelHeading}><span>01</span><h1>Delivery address</h1></div><div className={styles.address}>{address}<button onClick={()=>setAddressForm(!addressForm)}>{addressForm?"Cancel":"Change / add address"}</button></div>{addressForm&&<div className={styles.addressEdit}><label htmlFor="address">New delivery address</label><textarea id="address" value={addressText} onChange={(e)=>setAddressText(e.target.value)} placeholder="Name, street, city, PIN code, phone"/><button disabled={addressText.trim().length<15} onClick={()=>{setAddress(addressText.trim());setAddressText("");setAddressForm(false);}}>SAVE ADDRESS</button></div>}</section>

@@ -1,5 +1,6 @@
 "use client";
 
+import ThemeToggle from "../../components/ui/ThemeToggle";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
@@ -58,7 +59,7 @@ export default function CouponsPage() {
 
   return <main className={styles.page}>
     <div className={styles.promo}>BIG FITS. SMALLER PRICES.</div>
-    <header className={styles.header}><Link href="/" className={styles.logo}>BAGGATE</Link><Link href="/bag" className={styles.back}>← Back to bag</Link></header>
+    <header className={styles.header}><Link href="/" className={styles.logo}>BAGGATE</Link><Link href="/bag" className={styles.back}>← Back to bag</Link><ThemeToggle /></header>
     <div className={styles.content}><p className={styles.eyebrow}>A LITTLE SOMETHING EXTRA</p><h1>Offers for you</h1><p className={styles.intro}>One good code can make a good fit even better.</p>
       <form className={styles.form} onSubmit={submitCode}><label htmlFor="coupon-code">Have a coupon code?</label><div><input id="coupon-code" value={code} onChange={(event) => { setCode(event.target.value); setError(""); }} placeholder="Enter code" autoComplete="off"/><button type="submit">APPLY</button></div>{error && <p className={styles.error} role="alert">{error}</p>}</form>
       {appliedCoupon && <p className={styles.active}>Currently applied: <strong>{appliedCoupon}</strong> · <Link href="/bag">View updated bag</Link></p>}

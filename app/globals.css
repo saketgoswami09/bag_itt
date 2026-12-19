@@ -1,25 +1,25 @@
 @import "tailwindcss";
+@import "./theme.css";
 
 @font-face{font-family:"Playfair Display";src:url("/fonts/playfair-display.black.ttf") format("truetype");font-style:normal;font-weight:900;font-display:swap}
 
-:root{--red:#fa171c;--ink:#242322;--paper:#fffdfa}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
 a{color:inherit;text-decoration:none}
-.store-footer{text-align:center;margin:52px auto 16px;padding:14px 12px;color:#776c68;font-size:12px;letter-spacing:.025em}
+.store-footer{text-align:center;margin:52px auto 16px;padding:14px 12px;color:var(--muted);font-size:12px;letter-spacing:.025em}
 .landing{min-height:100svh;overflow-x:clip;background:var(--paper);position:relative}
-.promo{height:25px;background:var(--red);color:white;text-align:center;font-size:12px;font-weight:800;letter-spacing:.09em;display:grid;place-items:center}
-.header{height:82px;display:flex;align-items:center;justify-content:center;position:sticky;top:0;z-index:20;background:rgba(255,253,250,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(36,35,34,.06)}
+.promo{height:25px;background:var(--action);color:white;text-align:center;font-size:12px;font-weight:800;letter-spacing:.09em;display:grid;place-items:center}
+.header{height:82px;display:flex;align-items:center;justify-content:center;position:sticky;top:0;z-index:20;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
 .wordmark{font-family:"Playfair Display",Georgia,serif;color:var(--red);font-size:clamp(43px,6vw,67px);font-weight:900;letter-spacing:-.075em;line-height:1}
 .bag-button{position:absolute;left:5.5%;top:25px;width:42px;height:42px;padding:8px;border:0;background:transparent;color:var(--ink);cursor:pointer}
 .bag-button svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.bag-count{position:absolute;right:-3px;top:0;min-width:18px;height:18px;padding:0 4px;border-radius:50px;display:grid;place-items:center;background:var(--red);color:white;font-size:10px;font-weight:700}
+.bag-count{position:absolute;right:-3px;top:0;min-width:18px;height:18px;padding:0 4px;border-radius:50px;display:grid;place-items:center;background:var(--action);color:white;font-size:10px;font-weight:700}
 .menu{position:absolute;right:5.5%;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:transparent;display:flex;flex-direction:column;justify-content:center;gap:5px;cursor:pointer;padding:11px}
 .menu span{height:2px;width:100%;background:#ed9b00;display:block;transition:transform .2s}
 .menu:hover span:first-child{transform:translateX(-4px)}.menu:hover span:last-child{transform:translateX(4px)}
 .hero{height: min(78vw, 960px);position:relative;max-width:1600px;margin:auto}
-.intro{position:absolute;z-index:1;left:5.2%;top:12%;max-width:min(29vw,365px);margin:0;font-size:clamp(17px,1.55vw,23px);line-height:1.28;letter-spacing:-.055em;color:#575553}
+.intro{position:absolute;z-index:1;left:5.2%;top:12%;max-width:min(29vw,365px);margin:0;font-size:clamp(17px,1.55vw,23px);line-height:1.28;letter-spacing:-.055em;color:var(--body)}
 .product-wrap{position:absolute;inset:0;left:50%;transform:translateX(-50%);width:min(49vw,590px);height:100%}
 .jeans{object-fit:contain;object-position:center top;filter:drop-shadow(0 15px 18px #3331)}
 .star{position:absolute;color:var(--red);font-size:27px;line-height:1;will-change:transform,opacity}.star-one{left:6%;top:4%;font-size:18px;opacity:.15}.star-two{left:27%;top:45%}.star-three{right:29%;top:20%;font-size:34px}.star-four{right:30%;top:54%;font-size:25px}.star-five{right:7%;top:78%;font-size:29px}
@@ -35,7 +35,7 @@ a{color:inherit;text-decoration:none}
   margin-top: clamp(18px, 2vw, 28px);
   padding: 0 22px;
   min-height: 52px;
-  background: #d81419;
+  background:var(--action);
   color: white;
   font: 700 13px/1.2 Arial, sans-serif;
   letter-spacing: .08em;
@@ -43,16 +43,16 @@ a{color:inherit;text-decoration:none}
   transition: background-color .22s, transform .22s;
 }
 .explore span { font-size: 23px; transition: transform .22s; }
-.explore:is(:hover, :focus-visible) { background: var(--ink); }
+.explore:is(:hover, :focus-visible) { background: var(--action-hover); }
 @media (prefers-reduced-motion: no-preference) {
   .explore:hover { transform: translateY(-2px); }
   .explore:is(:hover, :focus-visible) span { transform: translateY(3px); }
 }
-.side-note{position:absolute;right:5.2%;top:34%;font-family:Georgia,serif;color:#8b6141;font-size:12px;letter-spacing:.17em;line-height:1.7;text-align:right}
-.ticker{height:45px;background:#f5eee4;display:flex;align-items:center;overflow:hidden;white-space:nowrap;color:#8b634d;font-size:11px;font-weight:700;letter-spacing:.13em}.ticker span{animation:marquee 23s linear infinite}
+.side-note{position:absolute;right:5.2%;top:34%;font-family:Georgia,serif;color:var(--warm);font-size:12px;letter-spacing:.17em;line-height:1.7;text-align:right}
+.ticker{height:45px;background:var(--panel);display:flex;align-items:center;overflow:hidden;white-space:nowrap;color:var(--warm);font-size:11px;font-weight:700;letter-spacing:.13em}.ticker span{animation:marquee 23s linear infinite}
 @keyframes marquee{to{transform:translateX(-100%)}}@keyframes twinkle{to{transform:scale(.75) rotate(18deg);opacity:.55}}
 
-:focus-visible { outline: 3px solid #214e89; outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .shop-menu {
   margin: 0 0 0 auto;
   width: min(90vw, 380px);
@@ -63,8 +63,8 @@ a{color:inherit;text-decoration:none}
 }
 .shop-menu::backdrop { background: #241f1c69; }
 body:has(.shop-menu[open]) { overflow: hidden; }
-.shop-menu button { display: block; min-height: 44px; margin-left: auto; color: #a52526; cursor: pointer; }
-.shop-menu a { display: block; padding: 16px 0; border-bottom: 1px solid #e9e1dc; font: 25px "Playfair Display", Georgia, serif; }
+.shop-menu button { display: block; min-height: 44px; margin-left: auto; color: var(--accent); cursor: pointer; }
+.shop-menu a { display: block; padding: 16px 0; border-bottom: 1px solid var(--border); font: 25px "Playfair Display", Georgia, serif; }
 .shop-menu a:hover { color: var(--red); }
 @media (max-width: 960px) {
   .hero { height: auto; padding: 24px 0 0; }
@@ -80,7 +80,7 @@ body:has(.shop-menu[open]) { overflow: hidden; }
 @media (max-width: 700px) {
   .promo { height: 23px; font-size: 10px; }
   .header { height: 72px; }
-  .wordmark { font-size: clamp(40px, 11vw, 48px); }
+  .wordmark { font-size: clamp(36px, 10vw, 48px); margin-right: 40px; }
   .bag-button { left: 3%; top: 15px; }
   .menu { right: 3%; }
 }
