@@ -86,6 +86,35 @@
 .brand { color: #9a766c; letter-spacing: .06em; }
 .name { letter-spacing: .035em; text-transform: uppercase; }
 .price { color: #574b48; }
+.addButton {
+  display: flex;
+  width: 100%;
+  min-height: 40px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 9px;
+  padding: 0 12px;
+  border: 1px solid #d8ceca;
+  background: transparent;
+  color: #574b48;
+  font: inherit;
+  font-size: 10px;
+  letter-spacing: .12em;
+  cursor: pointer;
+  transition: color .2s, background .2s, border-color .2s;
+}
+.addButton:hover, .addButton:focus-visible { background: #fa171c; border-color: #fa171c; color: white; }
+.addButton:focus-visible { outline: 2px solid #242322; outline-offset: 3px; }
+.addButton span { font-size: 18px; }
+.modalBackdrop { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 20px; background: #17141380; backdrop-filter: blur(5px); }
+.variantModal { position: relative; width: min(100%, 430px); padding: 32px; background: #fffdfa; box-shadow: 0 24px 80px #0003; }
+.variantModal h2 { margin: 5px 0; font-family: "Playfair Display", Georgia, serif; font-size: 30px; }
+.closeModal { position: absolute; top: 10px; right: 14px; border: 0; background: none; font-size: 28px; cursor: pointer; }
+.choiceLabel { display: block; margin: 22px 0 8px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.choices button { min-width: 44px; min-height: 42px; padding: 0 12px; border: 1px solid #d8ceca; background: transparent; cursor: pointer; }
+.choices .choiceSelected { border-color: #fa171c; background: #fa171c; color: white; }
+.confirmAdd { width: 100%; min-height: 48px; margin-top: 28px; border: 0; background: #fa171c; color: white; font-size: 11px; letter-spacing: .1em; cursor: pointer; }
 
 @media(max-width:700px) {
   .section { padding: 4rem 5vw 6rem; }

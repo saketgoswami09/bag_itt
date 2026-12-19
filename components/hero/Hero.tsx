@@ -1,13 +1,16 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 const stars = ["star-one", "star-two", "star-three", "star-four", "star-five"];
 
-export default function Hero() {
+type HeroProps = { bagCount: number };
+
+export default function Hero({ bagCount }: HeroProps) {
   const heroRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -60,6 +63,10 @@ export default function Hero() {
       <div className="promo">BIG FITS. SMALLER PRICES.</div>
       <header className="header">
         <a className="wordmark" href="#home" aria-label="Baggate home">BAGGATE</a>
+        <Link className="bag-button" href="/bag" aria-label={`Shopping bag, ${bagCount} ${bagCount === 1 ? "item" : "items"}`}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l1 12h-15l1-12Z" /><path d="M9 9V6a3 3 0 0 1 6 0v3" /></svg>
+          <span className="bag-count" aria-live="polite">{bagCount}</span>
+        </Link>
         <button className="menu" aria-label="Open menu"><span /><span /><span /></button>
       </header>
       <section ref={heroRef} className="hero" id="home" aria-label="Baggate denim collection">
