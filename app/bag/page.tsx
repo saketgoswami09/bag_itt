@@ -2,8 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { gsap } from "gsap";
+import { useEffect, useState } from "react";
 import { useBagStore } from "../../store/bag-store";
 import styles from "./bag.module.css";
 import { coupons } from "../../data/coupons";
@@ -19,21 +18,10 @@ export default function BagPage() {
   const appliedCoupon = useBagStore((state) => state.appliedCoupon);
   const setCoupon = useBagStore((state) => state.setCoupon);
   const [couponOpen, setCouponOpen] = useState(false);
-  const [couponMounted, setCouponMounted] = useState(false);
   const [copied, setCopied] = useState("");
-  const couponPanelRef = useRef<HTMLDivElement>(null);
   useEffect(() => { void useBagStore.persist.rehydrate(); }, []);
 
-  useEffect(() => {
-    const panel = couponPanelRef.current;
-    if (!panel) return;
-    if (couponOpen) {
-      gsap.fromTo(panel, { autoAlpha: 0, y: -12, height: 0 }, { autoAlpha: 1, y: 0, height: "auto", duration: 0.45, ease: "power2.out", clearProps: "height" });
-    } else if (couponMounted) {
-      gsap.to(panel, { autoAlpha: 0, y: -8, height: 0, duration: 0.28, ease: "power2.in", onComplete: () => setCouponMounted(false) });
-    }
-  }, [couponOpen, couponMounted]);
-
+  const count = items.reduce((n, item) => n + item.quantity, 0);
   const subtotal = items.reduce((sum, item) => sum + item.pricePaise * item.quantity, 0);
   const totalMrp = items.reduce((sum, item) => sum + (item.mrpPaise ?? item.pricePaise) * item.quantity, 0);
   const productDiscount = Math.max(0, totalMrp - subtotal);
@@ -45,8 +33,8 @@ export default function BagPage() {
 
   return <main className={styles.page}>
     <div className={styles.promo}>BIG FITS. SMALLER PRICES.</div>
-    <header className={styles.header}><Link href="/" className={styles.logo}>BAGGATE</Link><Link href="/" className={styles.back}>← Continue shopping</Link><Link href="/bag" className={styles.bagActive}>BAG ({items.reduce((n, item) => n + item.quantity, 0)})</Link></header>
-    <h1>Your bag <span>({items.reduce((n, item) => n + item.quantity, 0)} items)</span></h1>
+    <header className={styles.header}><Link href="/" className={styles.logo}>BAGGATE</Link><Link href="/" className={styles.back}>← Continue shopping</Link><Link href="/bag" className={styles.bagActive}>BAG ({count})</Link></header>
+    <h1>Your bag <span>({count} {count === 1 ? "item" : "items"})</span></h1>
     {!items.length ? <section className={styles.empty}><p>Your bag is waiting for something good.</p><Link href="/#collection">Explore the collection</Link></section> : <div className={styles.layout}>
       <section className={styles.items} aria-label="Bag items">
         {items.map((item) => <article className={styles.item} key={`${item.productId}-${item.size}-${item.color}`}>
@@ -58,9 +46,9 @@ export default function BagPage() {
       <aside className={styles.summary}><h2>Price details</h2><p><span>Total MRP</span><span>{money(totalMrp)}</span></p><p><span>Discount</span><span>− {money(productDiscount)}</span></p><p><span>Coupon discount</span><span>− {money(couponDiscount)}</span></p><p><span>Delivery fee</span><span>{delivery ? money(delivery) : "FREE"}</span></p>{subtotal <= 99900 && delivery > 0 && <div className={styles.deliveryHint}><span>Add {money(100000-subtotal)} more for free delivery</span><div className={styles.progress}><i style={{width:`${Math.min(100, subtotal / 100000 * 100)}%`}} /></div></div>}
         {appliedCoupon && <div className={styles.applied}><span>Applied: <b>{appliedCoupon}</b>{!couponValid && <small>Minimum order not met or offer expired</small>}</span><button onClick={()=>setCoupon(null)}>Remove</button></div>}
         <div className={styles.couponArea}>
-          <button className={styles.coupon} aria-expanded={couponOpen} onClick={()=>{if(!couponOpen)setCouponMounted(true);setCouponOpen((open)=>!open);}}>＋ {couponOpen ? "Hide coupons" : "View available coupons"}</button>
-          <Link href="/coupons" className={styles.allCoupons}>Browse all coupons →</Link>
-          {couponMounted && <div className={styles.couponList} ref={couponPanelRef}>{coupons.map((coupon)=>{const eligible=subtotal>=coupon.minimumPaise && coupon.expiry>=new Date().toISOString().slice(0,10);return <article className={styles.couponCard} key={coupon.code}><button className={styles.code} onClick={()=>{void navigator.clipboard?.writeText(coupon.code);setCopied(coupon.code);}}>{copied===coupon.code?"COPIED ✓":coupon.code}</button><div><b>{coupon.title}</b><small>{coupon.description}</small><small>Expires {new Date(`${coupon.expiry}T00:00:00`).toLocaleDateString("en-IN")}{!eligible?` · Add ${money(Math.max(0,coupon.minimumPaise-subtotal))} more`:""}</small></div><button disabled={!eligible} onClick={()=>{setCoupon(coupon.code);setCouponOpen(false);}}>APPLY</button></article>})}</div>}
+          <button className={styles.coupon} aria-expanded={couponOpen} onClick={()=>{setCouponOpen((open)=>!open);}}>＋ {couponOpen ? "Hide coupons" : "View available coupons"}</button>
+          <Link href="/coupons" className={styles.allCoupons} onClick={()=>setCouponOpen(false)}>Browse all coupons →</Link>
+          {couponOpen && <div className={styles.couponList}>{coupons.map((coupon)=>{const eligible=subtotal>=coupon.minimumPaise && coupon.expiry>=new Date().toISOString().slice(0,10);return <article className={styles.couponCard} key={coupon.code}><button className={styles.code} onClick={()=>{void navigator.clipboard?.writeText(coupon.code);setCopied(coupon.code);}}>{copied===coupon.code?"COPIED ✓":coupon.code}</button><div><b>{coupon.title}</b><small>{coupon.description}</small><small>Expires {new Date(`${coupon.expiry}T00:00:00`).toLocaleDateString("en-IN")}{!eligible?` · Add ${money(Math.max(0,coupon.minimumPaise-subtotal))} more`:""}</small></div><button disabled={!eligible} onClick={()=>{setCoupon(coupon.code);setCouponOpen(false);}}>APPLY</button></article>})}</div>}
         </div>
         <p className={styles.payable}><span>Amount payable</span><strong>{money(total)}</strong></p><Link href="/checkout" className={styles.checkout}>CONTINUE TO CHECKOUT <span>↗</span></Link></aside>
     </div>}

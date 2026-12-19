@@ -97,7 +97,7 @@
 .addButton {
   display: flex;
   width: 100%;
-  min-height: 40px;
+  min-height: 44px;
   align-items: center;
   justify-content: space-between;
   margin-top: 9px;
@@ -129,5 +129,17 @@
   .catalogBar{align-items:flex-start;flex-direction:column;gap:14px}
   .filters{width:100%;gap:9px}.filters label{flex:1;display:block}.filters select{display:block;width:100%;max-width:none;margin-top:6px}
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 4vw; row-gap: 3rem; }
-  .brand, .name, .price { font-size: 10px; }
+  .filters label { min-width: 0; }
+  .filters select { padding-inline: 6px; }
+}
+
+.filters select { min-height: 44px; font-size: 13px; }
+.brand { color: #805e54; }
+.name { color: #574b48; font-size: 12px; line-height: 1.45; min-height: 2.9em; }
+.pricing { font-size: 13px; column-gap: 5px; }
+.pricing del { color: #746761; font-size: 11px; }
+.pricing span { font-size: 11px; }
+@media (min-width: 701px) and (max-width: 960px) {
+  .grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .catalogBar { flex-wrap: wrap; }
 }

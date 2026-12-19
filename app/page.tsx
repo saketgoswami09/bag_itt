@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Hero from "../components/hero/Hero";
-import GradualBlur from "../components/ui/GradualBlur";
 import ProductGrid from "../components/products/ProductGrid";
 import { useBagStore } from "../store/bag-store";
 import StoreFooter from "../components/layout/StoreFooter";
 
 export default function Home() {
+  const [category, setCategory] = useState("All");
   const bagCount = useBagStore((state) => state.getItemCount());
 
   useEffect(() => {
@@ -16,10 +16,9 @@ export default function Home() {
 
   return (
     <main className="landing">
-      <Hero bagCount={bagCount} />
-      <ProductGrid />
+      <Hero bagCount={bagCount} onCategory={setCategory} />
+      <ProductGrid category={category} setCategory={setCategory} />
       <StoreFooter />
-      <GradualBlur position="bottom" strength={2.4} height="11rem" divCount={6} fixed />
     </main>
   );
 }

@@ -10,6 +10,7 @@ const brands: Record<string, { slug: string; color: string; width: number }> = {
 };
 
 export default function PaymentLogo({ brand, className = "" }: { brand: keyof typeof brands; className?: string }) {
+  if (brand === "RuPay") return <strong>RuPay</strong>;
   const config = brands[brand];
   return <Image className={className} src={`https://cdn.simpleicons.org/${config.slug}/${config.color}`} alt={`${brand} logo`} width={config.width} height={24} unoptimized />;
 }

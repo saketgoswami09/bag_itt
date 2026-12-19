@@ -8,11 +8,12 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import styles from "./ProductGrid.module.css";
 import { formatPaise, mrpInPaise, priceInPaise, products } from "../../data/products";
 
-export default function ProductGrid() {
+type GridProps = { category: string; setCategory: (category: string) => void };
+
+export default function ProductGrid({ category, setCategory }: GridProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
   const hasAnimatedList = useRef(false);
-  const [category, setCategory] = useState("All");
   const [sortBy, setSortBy] = useState("featured");
   const [isPending, startTransition] = useTransition();
 
@@ -29,7 +30,8 @@ export default function ProductGrid() {
     const section = sectionRef.current;
     if (!section) return;
 
-    const context = gsap.context(() => {
+    const context = gsap.matchMedia();
+    context.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.utils.toArray<HTMLElement>(".product-star").forEach((star, index) => {
         const direction = index % 2 === 0 ? -1 : 1;
         gsap.to(star, {
@@ -60,7 +62,8 @@ export default function ProductGrid() {
       return;
     }
 
-    const context = gsap.context(() => {
+    const context = gsap.matchMedia();
+    context.add("(prefers-reduced-motion: no-preference)", () => {
       const cards = grid.querySelectorAll<HTMLElement>("[data-product-card]");
       if (!cards.length) return;
       gsap.fromTo(cards,
@@ -89,7 +92,7 @@ export default function ProductGrid() {
       <div className={styles.grid} ref={gridRef}>
         {isPending ? Array.from({ length: 8 }, (_, index) => <div className={styles.skeletonCard} key={`skeleton-${index}`} aria-hidden="true"><div className={styles.skeletonImage} /><div className={styles.skeletonLine} /><div className={styles.skeletonLineShort} /></div>) : visibleProducts.map((product) => (
           <article className={styles.card} data-product-card key={product.name}>
-            <div className={styles.imageStage} tabIndex={0} role="img" aria-label={`${product.name}: primary and alternate model photo placeholders`}>
+            <div className={styles.imageStage} tabIndex={0} role="img" aria-label={`${product.name}: primary and alternate product photos`}>
               <div className={`${styles.imagePlaceholder} ${styles.primaryImage}`}>
                 {product.image ? <Image className={styles.productPhoto} src={product.image} alt={`${product.name} worn by a model`} fill sizes="(max-width: 700px) 45vw, 23vw" /> : <span className={styles.figure} aria-hidden="true">{product.name.split(" ").slice(-1)[0]}</span>}
               </div>
