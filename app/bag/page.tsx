@@ -61,7 +61,7 @@ export default function BagPage() {
           <Link href="/coupons" className={styles.allCoupons}>Browse all coupons →</Link>
           {couponMounted && <div className={styles.couponList} ref={couponPanelRef}>{coupons.map((coupon)=>{const eligible=subtotal>=coupon.minimumPaise && coupon.expiry>=new Date().toISOString().slice(0,10);return <article className={styles.couponCard} key={coupon.code}><button className={styles.code} onClick={()=>{void navigator.clipboard?.writeText(coupon.code);setCopied(coupon.code);}}>{copied===coupon.code?"COPIED ✓":coupon.code}</button><div><b>{coupon.title}</b><small>{coupon.description}</small><small>Expires {new Date(`${coupon.expiry}T00:00:00`).toLocaleDateString("en-IN")}{!eligible?` · Add ${money(Math.max(0,coupon.minimumPaise-subtotal))} more`:""}</small></div><button disabled={!eligible} onClick={()=>{setCoupon(coupon.code);setCouponOpen(false);}}>APPLY</button></article>})}</div>}
         </div>
-        <p className={styles.payable}><span>Amount payable</span><strong>{money(total)}</strong></p><button className={styles.checkout}>CONTINUE TO CHECKOUT <span>↗</span></button></aside>
+        <p className={styles.payable}><span>Amount payable</span><strong>{money(total)}</strong></p><Link href="/checkout" className={styles.checkout}>CONTINUE TO CHECKOUT <span>↗</span></Link></aside>
     </div>}
     <footer className={styles.footer}>Made with ❤️ by Saket Giri Goswami</footer>
   </main>;

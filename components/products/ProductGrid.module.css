@@ -30,6 +30,14 @@
   margin: 0 auto;
 }
 
+.catalogBar{display:flex;align-items:end;justify-content:space-between;gap:24px;max-width:1600px;margin:0 auto 28px;padding-bottom:17px;border-bottom:1px solid #e8ded8}
+.catalogTitle{margin:0;color:#382f2b;font:clamp(20px,2.5vw,30px) "Playfair Display",Georgia,serif;letter-spacing:.02em}
+.catalogTitle span{margin-left:10px;color:#9b8b83;font:10px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.filters{display:flex;gap:16px}.filters label{display:flex;align-items:center;gap:8px;color:#766b65;font-size:10px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}.filters select{max-width:190px;padding:9px 27px 9px 10px;border:1px solid #ded5d0;background:#fffdfa;color:#443b37;font:12px Arial,sans-serif;text-transform:none;letter-spacing:normal}
+.pricing{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin-top:3px;font-size:11px}.pricing strong{color:#514742;font-weight:600}.pricing del{color:#9b8f89;font-size:10px}.pricing span{color:#b83232;font-size:9px;font-weight:700;letter-spacing:.04em}
+.empty{grid-column:1/-1;padding:60px 16px;text-align:center;color:#776c68}
+.skeletonImage{aspect-ratio:.72;background:linear-gradient(100deg,#e9e5e2 20%,#f4f0ed 38%,#e9e5e2 56%);background-size:220% 100%;animation:shimmer 1.4s ease infinite}.skeletonLine,.skeletonLineShort{height:9px;margin-top:14px;background:#e8e2de}.skeletonLineShort{width:56%;margin-top:8px}@keyframes shimmer{to{background-position-x:-220%}}
+
 .card { min-width: 0; }
 .imageStage {
   position: relative;
@@ -118,6 +126,8 @@
 
 @media(max-width:700px) {
   .section { padding: 4rem 5vw 6rem; }
+  .catalogBar{align-items:flex-start;flex-direction:column;gap:14px}
+  .filters{width:100%;gap:9px}.filters label{flex:1;display:block}.filters select{display:block;width:100%;max-width:none;margin-top:6px}
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 4vw; row-gap: 3rem; }
   .brand, .name, .price { font-size: 10px; }
 }

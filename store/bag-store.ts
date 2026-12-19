@@ -11,6 +11,7 @@ type BagState = {
   setQuantity: (productId: string, size: string, color: string, quantity: number) => void;
   updateVariant: (productId: string, size: string, color: string, nextSize: string, nextColor: string) => void;
   setCoupon: (code: string | null) => void;
+  clearBag: () => void;
   getItemCount: () => number;
 };
 
@@ -42,6 +43,7 @@ export const useBagStore = create<BagState>()(
         return { items: target ? state.items.filter((item) => item !== source).map((item) => item === target ? { ...item, quantity: item.quantity + source.quantity } : item) : state.items.map((item) => item === source ? { ...item, size: nextSize, color: nextColor } : item) };
       }),
       setCoupon: (code) => set({ appliedCoupon: code }),
+      clearBag: () => set({ items: [], appliedCoupon: null }),
       getItemCount: () => get().items.reduce((count, item) => count + item.quantity, 0),
     }),
     {
